@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ★ Hamburger button (mobile) -->
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- ★ Dark overlay when sidebar is open on mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <span>NexAdmin</span>
+  </div>
+
+  <div class="sidebar-section-label">MAIN MENU</div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-btn active" onclick="showSection('users')" data-section="users">
+      <i class="fa-solid fa-users"></i>
+      <span>Users</span>
+      <span class="badge">2</span>
+    </button>
+    <button class="nav-btn" onclick="showSection('products')" data-section="products">
+      <i class="fa-solid fa-box-open"></i>
+      <span>Products</span>
+      <span class="badge">2</span>
+    </button>
+    <button class="nav-btn" onclick="showSection('orders')" data-section="orders">
+      <i class="fa-solid fa-receipt"></i>
+      <span>Orders</span>
+      <span class="badge">2</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-section-label sidebar-section-label--bottom">ACCOUNT</div>
+  <div class="sidebar-user">
+    <div class="user-avatar">A</div>
+    <div class="user-info">
+      <span class="user-name">Admin</span>
+      <span class="user-status"><i class="fa-solid fa-circle"></i> Online</span>
+    </div>
+    <i class="fa-solid fa-ellipsis-vertical user-menu-btn"></i>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-title" id="title">Users</h1>
+      <span class="breadcrumb">Dashboard / <span id="breadcrumb-section">Users</span></span>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search..." oninput="filterCards()" />
+      </div>
+      <button class="add-btn" id="addBtn" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i>
+        <span class="btn-label">Add New</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="section-header">
+    <span id="section-count" class="count-label"></span>
+    <div class="view-toggle">
+      <button type="button" class="view-btn active" onclick="setView('grid')" id="gridBtn" aria-label="Grid view">
+        <i class="fa-solid fa-grip"></i>
+      </button>
+      <button type="button" class="view-btn" onclick="setView('list')" id="listBtn" aria-label="List view">
+        <i class="fa-solid fa-list"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="cards-container" id="content"></div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add New</h3>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+<!-- ★ Mobile sidebar toggle script (add this BEFORE closing body) -->
+<script>
+  const menuToggle    = document.getElementById('menuToggle');
+  const sidebar       = document.getElementById('sidebar');
+  const sidebarOverlay= document.getElementById('sidebarOverlay');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    sidebarOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+
+  sidebarOverlay.addEventListener('click', closeSidebar);
+
+  /* Close sidebar when a nav item is clicked on mobile */
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.innerWidth <= 768) closeSidebar();
+    });
+  });
+
+  /* Auto-close on resize back to desktop */
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeSidebar();
+  });
+</script>
+
+</body>
+</html>
